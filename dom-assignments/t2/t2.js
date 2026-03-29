@@ -27,4 +27,26 @@ const todoList = [
   },
 ];
 
-// add your code here
+const ul = document.getElementById('todo-list');
+
+for (let i = 0; i < todoList.length; i++) {
+  const todo = todoList[i];
+
+  const li = document.createElement('li');
+
+  const input = document.createElement('input');
+  input.type = 'checkbox';
+  input.id = 'todo-' + todo.id;
+
+  if (todo.completed === true) {
+    input.checked = true;
+  }
+  const label = document.createElement('label');
+  label.htmlFor = 'todo-' + todo.id;
+  label.textContent = todo.task;
+
+  li.appendChild(input);
+  li.appendChild(label);
+
+  ul.appendChild(li);
+}

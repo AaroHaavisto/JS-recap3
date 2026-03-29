@@ -770,4 +770,58 @@ const restaurants = [
   },
 ];
 
-// your code here
+const target = document.getElementById('target');
+
+function getDistance(lat1, lon1, lat2, lon2) {
+  const x = lat2 - lat1;
+  const y = lon2 - lon1;
+  return Math.sqrt(x * x + y * y);
+}
+
+function showRestaurants(position) {
+  const userLat = position.coords.latitude;
+  const userLon = position.coords.longitude;
+
+  for (let i = 0; i < restaurants.length; i++) {
+    const restaurant = restaurants[i];
+
+    const restaurantLat = restaurant.location.coordinates[1];
+    const restaurantLon = restaurant.location.coordinates[0];
+
+    const distance = getDistance(
+      userLat,
+      userLon,
+      restaurantLat,
+      restaurantLon
+    );
+
+    restaurant.distance = distance;
+  }
+
+  restaurants.sort(function (a, b) {
+    return a.distance - b.distance;
+  });
+
+  for (let i = 0; i < restaurants.length; i++) {
+    const restaurant = restaurants[i];
+
+    const tr = document.createElement('tr');
+
+    const nameTd = document.createElement('td');
+    nameTd.textContent = restaurant.name;
+
+    const addressTd = document.createElement('td');
+    addressTd.textContent = restaurant.address;
+
+    tr.appendChild(nameTd);
+    tr.appendChild(addressTd);
+
+    target.appendChild(tr);
+  }
+}
+
+function showError() {
+  target.textContent = 'Sisältöä ei voitu hakea';
+}
+
+navigator.geolocation.getCurrentPosition(showRestaurants, showError);

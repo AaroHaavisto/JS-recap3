@@ -770,4 +770,22 @@ const restaurants = [
   },
 ];
 
-// your code here
+const map = L.map('map').setView([60.1699, 24.9384], 13);
+
+L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
+  attribution: '&copy; OpenStreetMap',
+}).addTo(map);
+
+for (let i = 0; i < restaurants.length; i++) {
+  const restaurant = restaurants[i];
+
+  const lat = restaurant.location.coordinates[1];
+  const lon = restaurant.location.coordinates[0];
+
+  const marker = L.marker([lat, lon]).addTo(map);
+
+  const popupText =
+    `<h3>${restaurant.name}</h3>` + `<p>${restaurant.address}</p>`;
+
+  marker.bindPopup(popupText);
+}

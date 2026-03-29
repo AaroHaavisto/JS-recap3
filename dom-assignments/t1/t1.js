@@ -27,4 +27,15 @@ const todoList = [
   },
 ];
 
-// add your code here
+const ul = document.querySelector('ul');
+
+todoList.forEach(todo => {
+  const html = `
+    <li>
+      <input type="checkbox" id="todo-${todo.id}" ${todo.completed ? 'checked' : ''}>
+      <label for="todo-${todo.id}">${todo.task}</label>
+    </li>
+  `;
+
+  ul.insertAdjacentHTML('beforeend', html);
+});
